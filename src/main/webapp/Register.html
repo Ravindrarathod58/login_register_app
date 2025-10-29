@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Your Account</title>
+    <link rel="stylesheet" href="styles/registerStyle.css" />
+  </head>
+  <body>
+    <div class="register-container">
+      <div class="register-header">
+        <h1>Create Your Account</h1>
+        <p>Join us today and get started</p>
+      </div>
+
+      <div class="success-message" id="successMessage"></div>
+      <!-- Success msg / error -->
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="John Doe"
+            autocomplete="name"
+            aria-describedby="nameError"
+          />
+          <span class="error-message" id="nameError" role="alert"></span>
+          <!-- Error msg / validation messages -->
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="john@example.com"
+            autocomplete="email"
+            aria-describedby="emailError"
+          />
+          <span class="error-message" id="emailError" role="alert"></span>
+          <!-- Error msg / validation messages -->
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Minimum 8 characters"
+            autocomplete="new-password"
+            aria-describedby="passwordError passwordStrength"
+          />
+          <span
+            class="password-toggle"
+            id="togglePassword"
+            role="button"
+            aria-label="Toggle password visibility"
+            >👁️</span
+          >
+          <!-- Password hide and show functionality -->
+
+          <span class="error-message" id="passwordError" role="alert"></span>
+          <!-- Error msg / validation messages -->
+
+          <div class="password-strength" id="passwordStrength">
+            <div class="strength-bar">
+              <div class="strength-bar-fill" id="strengthBarFill"></div>
+            </div>
+            <span class="strength-text" id="strengthText"></span>
+            <!-- Strenght / charcters / special characters / digits  , Weak , Medium, strong -->
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Re-enter your password"
+            autocomplete="new-password"
+            aria-describedby="confirmPasswordError"
+          />
+          <span
+            class="password-toggle"
+            id="toggleConfirmPassword"
+            role="button"
+            aria-label="Toggle password visibility"
+            >👁️</span
+          >
+          <!-- Password hide and show functionality -->
+
+          <span
+            class="error-message"
+            id="confirmPasswordError"
+            role="alert"
+          ></span>
+        </div>
+
+        <div class="terms-group">
+          <div class="checkbox-wrapper">
+            <input
+              type="checkbox"
+              id="terms"
+              name="terms"
+              aria-describedby="termsError"
+            />
+            <label for="terms">
+              I agree to the
+              <a href="#" id="termsLink">Terms and Conditions</a> and
+              <a href="#" id="privacyLink">Privacy Policy</a>
+            </label>
+          </div>
+          <span class="error-message" id="termsError" role="alert"></span>
+        </div>
+
+        <button type="submit" class="register-btn" id="registerBtn">
+          <span class="btn-text">Create Account</span>
+          <div class="loader" id="loader"></div>
+          <!--loading  Spinner  -->
+        </button>
+      </form>
+
+      <div class="login-link">
+        Already have an account? <a href="#" id="loginLink">Sign in</a>
+      </div>
+    </div>
+
+    <script src="./script/registerScript.js"></script>
+  </body>
+</html>
