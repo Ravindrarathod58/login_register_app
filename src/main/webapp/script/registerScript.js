@@ -113,7 +113,7 @@ form.addEventListener("submit", async (e) => {
   const emailVal = email.value;
   const passVal = password.value;
   const confPassVal = confirmPassword.value;
-
+ 
   if (!validateName(nameVal)) {
     valid = false;
     showError(fullName, nameError, "Name must be atleast 2 characters");
@@ -176,8 +176,7 @@ form.addEventListener("submit", async (e) => {
     });
 
     const data = await res.json();
-
-    if (data.success === "success") {
+    if (data.status === "success") {
       successMessage.textContent = data.message || "Account Created";
       successMessage.classList.add("show");
       form.reset();
@@ -191,7 +190,12 @@ form.addEventListener("submit", async (e) => {
         window.location.href = "login.html";
       }, 2000);
     } else {
-      showError(email, emailError, data.message || "registration failed");
+			 successMessage.textContent = data.message || "Account Created";
+			 successMessage.style.background = "red";
+			 successMessage.style.border = '1px solid red';
+			 successMessage.style.color="white";
+		     successMessage.classList.add("show");
+			 successMessage.querySelector("::before") ? successMessage.style.setProperty('--icon','❌') : null;
     }
   } catch (e) {
     successMessage.textContent = "Network Error";
